@@ -1,0 +1,39 @@
+# Python 3.11 (tested on 3.11.18). Pinned to the versions that produced all results in docs/.
+# Install: pip install -r requirements.txt   (setup: docs/setup.md)
+
+# data
+numpy==2.4.6
+pandas==3.1.1
+pyarrow==26.0.1          # parquet cache (data/processed)
+scipy==1.17.1            # sparse matrices, LAPACK potrf/potri (EASE)
+
+# models
+implicit==0.7.3          # iALS (src/cf.py)
+lightgbm==4.7.0          # LambdaRank re-ranker (E007, E009)
+catboost==1.2.10          # E036 YetiRank (GPU) blend member
+scikit-learn==1.9.1      # TF-IDF content features (src/rerank.py)
+
+# numeric transitive deps, pinned for identical threading behaviour
+threadpoolctl==3.8.0
+joblib==1.6.0
+
+# competition data download + tools/sync_submissions.py
+kaggle==2.2.5
+
+# report figures (tools/make_figures.py)
+matplotlib==3.11.2
+
+# E013: pretrained embeddings of item_meta (Kaggle Rules 4). GPU wheels on Linux (CUDA 12.8), CPU/MPS on macOS.
+# uv: uv pip install -r requirements.txt --index-strategy unsafe-best-match
+--extra-index-url https://download.pytorch.org/whl/cu128
+torch==2.11.0+cu128; sys_platform == "linux"
+torch==2.11.0; sys_platform == "darwin"
+torchvision==0.26.0+cu128; sys_platform == "linux"
+torchvision==0.26.0; sys_platform == "darwin"
+sentence-transformers==6.3.0
+transformers==5.23.0
+huggingface-hub==2.4.0
+tokenizers==0.23.3
+safetensors==0.8.0
+pillow==13.0.0           # CLIP image loading
+requests==2.34.2         # image download (item_meta images URLs)
